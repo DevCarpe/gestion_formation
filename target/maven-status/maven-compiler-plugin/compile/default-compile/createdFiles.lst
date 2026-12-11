@@ -1,0 +1,10 @@
+sio\leo\Modele\Stagiaire.class
+sio\leo\gestion_centre_formation\resources\JakartaEE11Resource.class
+sio\leo\Controller\AccueilServlet.class
+sio\leo\gestion_centre_formation\JakartaRestConfiguration.class
+sio\leo\Modele\Formateur.class
+sio\leo\Modele\Inscription.class
+sio\leo\Modele\Stage.class
+sio\leo\Controller\CsrfFilter.class
+sio\leo\Modele\Role.class
+sio\leo\Controller\CsrfUtil.class
