@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. Redéployer sur WildFly",
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/c"]
+                },
+                "env": {
+                    "NOPAUSE": "true"
+                }
+            },
+            "command": "D:\\Autres\\Code\\Java_wildfly\\wildfly-42.0.1.Final\\bin\\jboss-cli.bat --connect --command=\"deploy D:\\Autres\\Code\\Java_wildfly\\gestion_formations\\gestion_formation\\target\\gestion_centre_formation-1.0.war --force\"",
+            "problemMatcher": []
+        },
+        {
+            "label": "2. Ouvrir le site",
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/c"]
+                }
+            },
+            "command": "start http://localhost:8080/gestion_centre_formation-1.0/accueil",
+            "problemMatcher": []
+        }
+    ]
+}

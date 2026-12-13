@@ -23,7 +23,11 @@ public class AccueilServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         
-        
+        //Force le navigateur à recharger la page depuis WildFly et à récupérer un nouveau token CSRF valide lorsqu'on clique sur Précédent.
+        response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate"); // HTTP 1.1
+        response.setHeader("Pragma", "no-cache"); // HTTP 1.0
+        response.setDateHeader("Expires", 0); // Proxies
+
         String action = request.getParameter("action");
                 if (action == null) {
                     action = "accueil"; // Action par défaut
@@ -64,7 +68,7 @@ public class AccueilServlet extends HttpServlet {
             HttpServletResponse response)
             throws IOException, ServletException {
         
-        HttpSession session = request.getSession(false);
+        HttpSession session = request.getSession(true);
 
         // Vérification CSRF avant tout traitement
         //Si le token est modifié dans l'inspecteur, la connexion ou l'inscription ne se fera pas
@@ -82,16 +86,18 @@ public class AccueilServlet extends HttpServlet {
             }
 
         
+        //Après avoir invalidé l'ancienne session, créez une nouvelle session et redirigez vers /accueil
+        //  (ce qui forcera le navigateur à exécuter doGet et à générer un nouveau token CSRF valide)
         // Création d'une nouvelle session
         HttpSession ancienneSession = request.getSession(false);
     
-        if (ancienneSession != null) {ancienneSession.invalidate();}
+        if (ancienneSession != null) {
+            ancienneSession.invalidate();
+        }
+        HttpSession nouvelleSession = request.getSession(true);
+        // Stockez ici les infos de l'utilisateur dans nouvelleSession si besoin
 
-
-        // Stockage des informations utilisateur pour toute la session  
-
-        request.getRequestDispatcher("WEB-INF/index.jsp")
-               .forward(request, response);
+        response.sendRedirect(request.getContextPath() + "/accueil?action=index");
     }
     
 }

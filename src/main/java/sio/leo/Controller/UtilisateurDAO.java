@@ -18,14 +18,14 @@ public class UtilisateurDAO {
     @PersistenceContext(unitName = "DSGestionFormation")
     private EntityManager em;
     
-    public void InsertUser(Utilisateur user){
+    // public void InsertUser(Utilisateur user){
         
-        try{
-           em.persist(user); 
-        }catch(Exception e){
-            e.printStackTrace();
-            throw e;
-        }
+    //     try{
+    //        em.persist(user); 
+    //     }catch(Exception e){
+    //         e.printStackTrace();
+    //         throw e;
+    //     }
         
-    }
+    // }
 }

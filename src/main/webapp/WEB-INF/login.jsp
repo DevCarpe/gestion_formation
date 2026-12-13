@@ -1,5 +1,5 @@
 <%-- 
-    Document   : inscription.jsp
+    Document   : login.jsp
     Created on : 1 déc. 2026, 09:40:16
     Author     : coulon
 --%>
@@ -21,7 +21,7 @@
     
         <h2>Créer un compte</h2>
         
-    <form action="inscription" method="post">
+    <form action="${pageContext.request.contextPath}/accueil" method="post">
         <input type="hidden" name="csrfToken" value="${csrfToken}">
         <input type ="hidden" name="action" value="inscription">
         
@@ -54,7 +54,7 @@
     
         
     <br><br>
-    <h2>Se connecter</h2>
+    <h2>Se connecterrr</h2>
     
     <form action="${pageContext.request.contextPath}/accueil" method="post">
         <input type="hidden" name="csrfToken" value="${csrfToken}">
