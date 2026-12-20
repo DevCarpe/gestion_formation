@@ -36,7 +36,7 @@ public class AccueilServlet extends HttpServlet {
         
              
 
-        // Crée la session si elle n'existe pas
+        // Crée la session si elle n'existe pase mon frère a fibi
         HttpSession session = request.getSession(true);
 
         // Génère le token CSRF et l'enregistre dans la session
@@ -78,26 +78,40 @@ public class AccueilServlet extends HttpServlet {
         }
         
         String action = request.getParameter("action");
-            if("inscription".equals(action)){
-		String nom = request.getParameter("nom");
-		String email = request.getParameter("email");
-		String role = request.getParameter("role");
-		String mdp = request.getParameter("mdp");
+        if("inscription".equals(action)){
+            String nom = request.getParameter("nom");
+            String email = request.getParameter("email");
+            String role = request.getParameter("role");
+            String mdp = request.getParameter("mdp");
+
+            //appeler fonction pôur ajouter utilisateur dans la bdd
+        }
+        else if("connexion".equals(action)){
+            String email = request.getParameter("emailconnexion");
+            String mdp = request.getParameter("mdpconnexion");
+
+            //vérifier si présent dans la bdd
+
+
+            //Après avoir invalidé l'ancienne session, créez une nouvelle session et redirigez vers /accueil
+            //  (ce qui forcera le navigateur à exécuter doGet et à générer un nouveau token CSRF valide)
+            // Création d'une nouvelle session
+            HttpSession ancienneSession = request.getSession(false);
+        
+            if (ancienneSession != null) {
+                ancienneSession.invalidate();
             }
+            HttpSession nouvelleSession = request.getSession(true);
+            // Stockez ici les infos de l'utilisateur dans nouvelleSession si besoin
+
+            response.sendRedirect(request.getContextPath() + "/accueil?action=index");
+        }
+            
 
         
-        //Après avoir invalidé l'ancienne session, créez une nouvelle session et redirigez vers /accueil
-        //  (ce qui forcera le navigateur à exécuter doGet et à générer un nouveau token CSRF valide)
-        // Création d'une nouvelle session
-        HttpSession ancienneSession = request.getSession(false);
-    
-        if (ancienneSession != null) {
-            ancienneSession.invalidate();
-        }
-        HttpSession nouvelleSession = request.getSession(true);
-        // Stockez ici les infos de l'utilisateur dans nouvelleSession si besoin
+        
 
-        response.sendRedirect(request.getContextPath() + "/accueil?action=index");
+        
     }
     
 }

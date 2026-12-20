@@ -61,7 +61,7 @@
         <input type ="hidden" name="action" value="connexion">
 
         Nom :
-        <input type="text" name="nomconnexion" required>
+        <input type="email" name="emailconnexion" required>
         <br><br>
         Mot de passe :
         <input type="password" name="mdpconnexion" required>
